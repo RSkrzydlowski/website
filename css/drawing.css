@@ -58,6 +58,34 @@ footer li {
 footer .contact .ico {
   color: inherit;
 }
+footer .map {
+  grid-column: 1/-1;
+}
+footer .map iframe {
+  display: block;
+  width: 100%;
+  height: 260px;
+  border: 0;
+  border-radius: var(--r);
+  background: color-mix(in oklab, var(--on-p) 10%, transparent);
+}
+footer .map-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.6rem;
+  font-size: 0.9375rem;
+  color: inherit;
+}
+footer .map-link .ico {
+  width: 1.1em;
+  height: 1.1em;
+}
+@media (max-width: 600px) {
+  footer .map iframe {
+    height: 200px;
+  }
+}
 .copy {
   grid-column: 1/-1;
   border-top: 1px solid color-mix(in oklab, var(--on-p) 25%, transparent);

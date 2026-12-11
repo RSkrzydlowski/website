@@ -1,9 +1,11 @@
 /* Treść podstron SP14 – przeniesiona ze starej strony spnr14pabianice.pl (grudzień 2026).
-   Pliki (PDF, DOCX, zdjęcia) leżą lokalnie w folderze "pliki/" – tę samą strukturę katalogów
-   co dawne "wp-content/". Pobiera je skrypt download-files.ps1 (uruchomić raz). */
+   Pliki (PDF, DOCX, zdjęcia) docelowo leżą lokalnie w folderze "pliki/" – tę samą strukturę
+   katalogów co dawne "wp-content/". Pobiera je skrypt download-files.ps1 (uruchomić raz).
+   TYMCZASOWO linki prowadzą do plików na starej stronie. Po pobraniu plików
+   zmień PLIKI na 'pliki/'. */
 (function () {
-  const PLIKI = 'pliki/';
-  const F = (p) => PLIKI + p; // ścieżka do pliku lokalnego
+  const PLIKI = 'https://spnr14pabianice.pl/wp-content/'; // docelowo: 'pliki/'
+  const F = (p) => PLIKI + p; // ścieżka do pliku
   const U = (p) => F('uploads/' + p); // skrót dla dawnego wp-content/uploads
   const R = (s) => '#/' + s; // link do podstrony
   const typ = (p) => {

@@ -146,6 +146,9 @@
   const bells = `<div class="card"><h3>${ic('clock')}Dzwonki</h3><p class="card-txt">Godziny lekcji i przerw w roku szkolnym 2026/2027.</p><a class="btn btn-a" href="${URL.dzwonki}">${ic('doc')}Plan dzwonków (PDF)</a></div>`;
   const contactList = `<ul class="contact"><li>${ic('pin')}<span>ul. Ostatnia 15a<br>95-200 Pabianice</span></li><li>${ic('phone')}<span>tel. 42 215 62 53<br>fax 42 215 60 10</span></li><li>${ic('mail')}<span>sekretariat@spnr14pabianice.pl</span></li><li>${ic('clock')}<span>Sekretariat: pn–pt 7:30–15:30<br>interesanci do 15:00</span></li></ul>`;
   const contact = `<div class="card" id="kontakt"><h3>${ic('phone')}Kontakt</h3>${contactList}</div>`;
+  const MAP_Q = encodeURIComponent('Ostatnia 15a, 95-200 Pabianice');
+  const MAP_DIR = `https://www.google.com/maps/dir/?api=1&destination=${MAP_Q}`;
+  const MAP_IFRAME = `<iframe src="https://www.google.com/maps?q=${MAP_Q}&z=16&output=embed" title="Mapa dojazdu do Szkoły Podstawowej nr 14 w Pabianicach" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>`;
   const footer = `<footer><div class="wrap">
 <div>${logo}</div>
 <div><h3>Kontakt</h3>${contactList}</div>
@@ -160,6 +163,7 @@
   ]
     .map((i) => `<li>${lk(i[0], i[1])}</li>`)
     .join('')}</ul></div>
+<div class="map">${MAP_IFRAME}<a class="map-link" href="${MAP_DIR}" rel="noopener">${ic('pin')}Wyznacz trasę w Google Maps</a></div>
 <p class="copy">© 2026 Szkoła Podstawowa nr 14 im. Stanisława Staszica w Pabianicach</p></div></footer>`;
   const tileHTML = (m) =>
     `<a class="tile" href="${m.u || (m.sub[0] ? m.sub[0][1] : '#')}"${ext(m.u || '')}>${ic(m.ic)}<h3>${m.t}</h3>${
