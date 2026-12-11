@@ -90,14 +90,16 @@
     ['Ubezpieczenie uczniów', 'http://oswiata.bip-pabianice.pl/?cid=76'],
     ['Jadłospis', R('jadlospis')],
   ];
+  // Trzeci element = true: zdjęcie tylko lokalne (w .gitignore, nie ma go na serwerze)
+  const IS_LOCAL = ['localhost', '127.0.0.1', '[::1]', ''].includes(location.hostname);
   const HERO = [
     ['hero-3-school.jpg', 'Budynek szkoły od strony wejścia głównego'],
-    ['hero-1-P1220340.jpg', 'Uczniowie podczas wycieczki klasowej nad rzeką'],
-    ['hero-2-sw2.jpg', 'Grupowe zdjęcie uczniów w sali'],
-    ['hero-4-sw3.jpg', 'Sala świetlicy'],
+    ['hero-1-P1220340.jpg', 'Uczniowie podczas wycieczki klasowej nad rzeką', true],
+    ['hero-2-sw2.jpg', 'Grupowe zdjęcie uczniów w sali', true],
+    ['hero-4-sw3.jpg', 'Sala świetlicy', true],
     ['hero-5-dining-room.jpg', 'Szkolna jadalnia'],
     ['hero-6-senso.jpg', 'Sala do integracji sensorycznej'],
-  ];
+  ].filter((h) => IS_LOCAL || !h[2]);
   const heroPhoto = (cls = '') =>
     `<figure class="hero-photo${cls ? ' ' + cls : ''}" role="group" aria-roledescription="karuzela" aria-label="Zdjęcia szkoły">${HERO.map((h, i) => `<img src="img/${h[0]}" width="811" height="456" alt="${h[1]}"${i ? ' loading="lazy" aria-hidden="true"' : ' class="on" fetchpriority="high"'}>`).join('')}<div class="hs-ctrl"><button class="hs-play" type="button" aria-label="Zatrzymaj pokaz zdjęć">❚❚</button>${HERO.map((h, i) => `<button class="hs-dot" type="button" data-i="${i}" aria-label="Zdjęcie ${i + 1} z ${HERO.length}"${i ? '' : ' aria-current="true"'}></button>`).join('')}</div></figure>`;
   const PALETTES = [
