@@ -202,7 +202,25 @@
     const h = decodeURIComponent(location.hash);
     return h.startsWith('#/') ? h.slice(2).replace(/\/+$/, '') : null;
   };
-  const img = (p, alt) => `<img src="${S.F(p)}" alt="${alt}" loading="lazy">`;
+  // Zastępcza grafika (mock), gdy wpis nie ma zdjęcia albo plik się nie wczytał
+  const MOCK =
+    'data:image/svg+xml,' +
+    encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120"><g fill="none" stroke="#8a93a8" stroke-width="3" stroke-linejoin="round" opacity=".7"><rect x="50" y="35" width="60" height="46" rx="6"/><circle cx="68" cy="51" r="6"/><path d="M52 77l18-17 12 11 9-8 17 14"/></g></svg>',
+    );
+  const img = (p, alt) => `<img src="${p ? S.F(p) : MOCK}" alt="${alt}" loading="lazy"${p ? '' : ' class="mock"'}>`;
+  document.addEventListener(
+    'error',
+    (e) => {
+      const t = e.target;
+      if (t.tagName !== 'IMG' || t.classList.contains('mock') || t.closest('.hero-photo')) return;
+      t.classList.add('mock');
+      t.src = MOCK;
+      const a = t.closest('.gallery a');
+      if (a) a.removeAttribute('href');
+    },
+    true,
+  );
   const crumbs = (c) =>
     `<nav class="crumbs" aria-label="Jesteś tutaj"><a href="#/">Strona główna</a>${c.map((x, i) => `<span aria-hidden="true">›</span>${i === c.length - 1 ? `<span aria-current="page">${x[0]}</span>` : x[1] ? `<a href="${x[1]}">${x[0]}</a>` : `<span>${x[0]}</span>`}`).join('')}</nav>`;
   const postHTML = (p) => {
@@ -217,7 +235,7 @@ ${rest.length ? `<h2>Galeria</h2><ul class="gallery">${rest.map((g, i) => `<li><
     `${c.x ? `<p class="lead">${c.x}</p>` : ''}<div class="plist">${S.POSTS.filter((p) => p.c === k)
       .map(
         (p) =>
-          `<article><div class="pimg">${p.i && p.i[0] ? img(p.i[0], '') : ''}</div><div class="ptx">${p.d ? `<span class="date">${p.d}</span>` : ''}<h2><a href="${R('wpis/' + p.id)}">${p.t}</a></h2><p>${cut(p.x || p.b[0] || '', 180)}</p></div></article>`,
+          `<article><div class="pimg">${img(p.i && p.i[0], '')}</div><div class="ptx">${p.d ? `<span class="date">${p.d}</span>` : ''}<h2><a href="${R('wpis/' + p.id)}">${p.t}</a></h2><p>${cut(p.x || p.b[0] || '', 180)}</p></div></article>`,
       )
       .join('')}</div>`;
   function pageData(r) {
