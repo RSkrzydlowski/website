@@ -28,3 +28,4 @@ node_modules/
 *.JPEG
 *.PNG
 !img/hero-3-school.jpg
+!img/logo-staszic.png
