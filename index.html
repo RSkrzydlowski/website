@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SP14 – prototyp strony</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700&family=Source+Sans+3:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <!-- style strony – kolejność ma znaczenie (kaskada) -->
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/header.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/drawing.css" />
+    <link rel="stylesheet" href="css/layouts/tiles.css" />
+    <link rel="stylesheet" href="css/layouts/sidebars.css" />
+    <link rel="stylesheet" href="css/layouts/topbar.css" />
+    <link rel="stylesheet" href="css/subpages.css" />
+    <!-- panel prototypu – do usunięcia przy publikacji -->
+    <link rel="stylesheet" href="css/prototype.css" />
+  </head>
+  <body>
+    <svg class="sprite" width="0" height="0" aria-hidden="true">
+      <defs>
+        <symbol id="i-school" viewBox="0 0 24 24">
+          <path d="M3 10l9-6 9 6M5 10v10h14V10M10 20v-5h4v5" />
+        </symbol>
+        <symbol id="i-news" viewBox="0 0 24 24">
+          <path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M7 9h7M7 13h7M7 16h4" />
+        </symbol>
+        <symbol id="i-student" viewBox="0 0 24 24">
+          <path d="M2 9l10-5 10 5-10 5zM6 11v5c2 2 10 2 12 0v-5M22 9v6" />
+        </symbol>
+        <symbol id="i-family" viewBox="0 0 24 24">
+          <circle cx="8" cy="7" r="3" />
+          <circle cx="17" cy="9" r="2.5" />
+          <path d="M2 20c0-4 3-6 6-6s6 2 6 6M14 20c0-3 1.5-5 3.5-5s3.5 2 3.5 5" />
+        </symbol>
+        <symbol id="i-sign" viewBox="0 0 24 24">
+          <path d="M9 3h6v3H9zM7 4.5H5V21h14V4.5h-2M9 13l2 2 4-4" />
+        </symbol>
+        <symbol id="i-book" viewBox="0 0 24 24">
+          <path
+            d="M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2zM19 18v3H6a2 2 0 0 1-2-2M8 7h7M8 11h5"
+          />
+        </symbol>
+        <symbol id="i-star" viewBox="0 0 24 24">
+          <path d="M12 3l2.8 6 6.2.5-4.7 4.1 1.5 6.4-5.8-3.4-5.8 3.4 1.5-6.4L3 9.5 9.2 9z" />
+        </symbol>
+        <symbol id="i-doc" viewBox="0 0 24 24">
+          <path d="M6 3h9l4 4v14H6zM15 3v4h4M9 12h7M9 16h7" />
+        </symbol>
+        <symbol id="i-phone" viewBox="0 0 24 24">
+          <path
+            d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"
+          />
+        </symbol>
+        <symbol id="i-cal" viewBox="0 0 24 24">
+          <path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4" />
+        </symbol>
+        <symbol id="i-clock" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 7v5l3 2" />
+        </symbol>
+        <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></symbol>
+        <symbol id="i-mail" viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 7l9 6 9-6" /></symbol>
+        <symbol id="i-pin" viewBox="0 0 24 24">
+          <path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z" />
+          <circle cx="12" cy="10" r="2.5" />
+        </symbol>
+        <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" /></symbol>
+        <symbol id="i-fb" viewBox="0 0 24 24">
+          <path
+            stroke="none"
+            fill="currentColor"
+            d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.6V4.4a21 21 0 0 0-2.4-.1c-2.4 0-4 1.4-4 4.1v2.1H7.7v3h2.6V21z"
+          />
+        </symbol>
+      </defs>
+    </svg>
+
+    <div id="site"><p class="wrap loading">Ładowanie prototypu…</p></div>
+
+    <details class="proto" open>
+      <summary><span class="dot"></span>Prototyp: układ i kolory</summary>
+      <div class="body">
+        <div>
+          <h4 id="lh">Układ strony</h4>
+          <div class="seg" role="group" aria-labelledby="lh">
+            <button data-l="kafelki">Kafelki</button><button data-l="sidebar">Sidebary</button
+            ><button data-l="topbar">Top bar</button>
+          </div>
+        </div>
+        <div>
+          <h4 id="ph">Paleta</h4>
+          <div class="sw" id="sw" role="group" aria-labelledby="ph"></div>
+          <p id="pn"></p>
+        </div>
+        <div>
+          <h4>Własne kolory</h4>
+          <div class="custom">
+            <label><input type="color" id="cp" value="#14285f" />Główny</label>
+            <label><input type="color" id="ca" value="#c8102e" />Akcent</label>
+          </div>
+        </div>
+        <div class="row"><button id="copy">Kopiuj zmienne CSS</button></div>
+        <output id="msg"></output>
+      </div>
+    </details>
+
+    <script src="js/content.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>

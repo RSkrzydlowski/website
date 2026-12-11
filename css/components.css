@@ -1,0 +1,134 @@
+/* Wspólne elementy: sekcje, przyciski, karty, kontakt, wydarzenia, dzwonki, linki */
+
+/* wspólne */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 46px;
+  padding: 0.6rem 1.15rem;
+  border-radius: 999px;
+  font: 600 1rem var(--h);
+  text-decoration: none;
+  border: 2px solid transparent;
+  cursor: pointer;
+}
+.btn-a {
+  background: var(--a);
+  color: var(--on-a);
+}
+.btn-o {
+  border-color: currentColor;
+}
+.sec {
+  padding: clamp(2rem, 4vw, 3.5rem) 0;
+}
+.sec h2 {
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+  color: var(--p-ink);
+  margin-bottom: 1.25rem;
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  padding: 1.25rem;
+}
+.card h3 {
+  font-size: 1.15rem;
+  color: var(--p-ink);
+  margin-bottom: 0.75rem;
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+.card-txt {
+  margin: 0 0 0.75rem;
+}
+.date {
+  font-size: 0.875rem;
+  color: var(--a-ink);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.more {
+  color: var(--p-ink);
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+.more .ico {
+  width: 1.1em;
+  height: 1.1em;
+}
+.ev {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.ev li {
+  display: grid;
+  grid-template-columns: 4.6rem 1fr;
+  gap: 0.75rem;
+  padding: 0.6rem 0;
+  border-top: 1px solid var(--line);
+}
+.ev li:first-child {
+  border: 0;
+}
+.ev time {
+  font: 600 0.9375rem var(--h);
+  color: var(--a-ink);
+}
+.links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.links li {
+  border-top: 1px solid var(--line);
+}
+.links li:first-child {
+  border: 0;
+}
+.links a {
+  display: block;
+  padding: 0.55rem 0;
+  color: var(--p-ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+.links a:hover {
+  text-decoration: underline;
+}
+.bells {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+.bells td {
+  padding: 0.35rem 0;
+  border-top: 1px solid var(--line);
+}
+.bells td:last-child {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.contact {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.6rem;
+}
+.contact li {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+}
+.contact .ico {
+  color: var(--a-ink);
+  margin-top: 0.1rem;
+}

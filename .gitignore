@@ -1,0 +1,30 @@
+# Kopie zapasowe starych wersji – strona z nich nie korzysta
+archive/
+
+# Pliki systemowe
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Edytory
+.vscode/
+.idea/
+*.swp
+*~
+
+# Zależności i logi (gdyby się pojawiły)
+node_modules/
+*.log
+
+# Zdjęcia i obrazy – do repo trafia tylko zdjęcie budynku szkoły
+*.jpg
+*.jpeg
+*.png
+*.gif
+*.webp
+*.avif
+*.heic
+*.JPG
+*.JPEG
+*.PNG
+!img/hero-3-school.jpg

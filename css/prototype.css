@@ -1,0 +1,148 @@
+/* Panel prototypu (układ i kolory) – narzędzie robocze, nie jest częścią strony szkoły.
+   Przy publikacji usuń ten plik, jego <link> i element <details class="proto"> z index.html. */
+
+/* panel prototypu – nie jest częścią strony szkoły */
+.proto {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 100;
+  width: min(330px, calc(100vw - 32px));
+  background: #10141f;
+  color: #eef1f7;
+  border-radius: 14px;
+  box-shadow: 0 20px 50px -10px rgba(0, 0, 0, 0.55);
+  font:
+    15px/1.4 'Source Sans 3',
+    system-ui,
+    sans-serif;
+}
+.proto summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.8rem 1rem;
+  font: 600 15px var(--h);
+}
+.proto summary::-webkit-details-marker {
+  display: none;
+}
+.proto summary .dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: linear-gradient(90deg, var(--p) 50%, var(--a) 50%);
+  box-shadow: 0 0 0 2px #fff3;
+}
+.proto summary::after {
+  content: 'Zwiń';
+  margin-left: auto;
+  font: 400 13px 'Source Sans 3';
+  opacity: 0.7;
+}
+.proto:not([open]) summary::after {
+  content: 'Rozwiń';
+}
+.proto .body {
+  padding: 0 1rem 1rem;
+  display: grid;
+  gap: 0.9rem;
+}
+.proto h4 {
+  margin: 0 0 0.4rem;
+  font: 600 13px var(--h);
+  color: #aab3c5;
+}
+.seg {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  background: #1d2333;
+  padding: 4px;
+  border-radius: 10px;
+}
+.seg button {
+  min-height: 40px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #dfe4ee;
+  font: 600 14px var(--h);
+  cursor: pointer;
+}
+.seg button[aria-pressed='true'] {
+  background: #fff;
+  color: #10141f;
+}
+.sw {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+}
+.sw button {
+  height: 44px;
+  border-radius: 9px;
+  border: 2px solid transparent;
+  cursor: pointer;
+  padding: 0;
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: 2fr 1fr;
+}
+.sw button[aria-pressed='true'] {
+  border-color: #fff;
+}
+.sw i {
+  display: block;
+}
+.custom {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.custom label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #1d2333;
+  border-radius: 9px;
+  padding: 0.35rem 0.5rem;
+  font-size: 13px;
+  cursor: pointer;
+}
+.custom input {
+  width: 34px;
+  height: 30px;
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+}
+.proto .row {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.proto .row button {
+  flex: 1;
+  min-height: 40px;
+  border-radius: 9px;
+  border: 1px solid #39415a;
+  background: #1d2333;
+  color: #eef1f7;
+  font: 600 13px var(--h);
+  cursor: pointer;
+}
+.proto output {
+  font-size: 13px;
+  color: #aab3c5;
+  min-height: 1.2em;
+}
+
+#pn {
+  margin: 0.4rem 0 0;
+  font-size: 13px;
+  color: #aab3c5;
+}

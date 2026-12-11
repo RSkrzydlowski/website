@@ -1,0 +1,135 @@
+/* Baza: zmienne (kolory, fonty), tryb jasny/ciemny/wysoki kontrast, reset, ikony, klasy pomocnicze */
+
+/* VOICE: rzeczowa, ciepła strona publicznej szkoły – czytelność i dostępność przed efektami
+   IDEA: tablica ogłoszeń w szkolnym holu – barwy szkoły, porządne kategorie, jasne komunikaty
+   PICTURE: rysunek budynku szkoły z flagą, malowany kolorami szkoły (zmienia się z paletą)
+   COLOUR and TYPE: --p kolor główny (granat/bordo), --a akcent (czerwień/złoto); Lexend + Source Sans 3
+   LAYOUT: trzy układy z tych samych danych: kafelki, sidebary, top bar; przełącznik w panelu prototypu */
+:root {
+  color-scheme: light dark;
+  --p: #14285f;
+  --a: #c8102e;
+  --on-p: #fff;
+  --on-a: #fff;
+  --bg: light-dark(#f4f5f8, #0d111a);
+  --surface: light-dark(#fff, #161b27);
+  --ink: light-dark(#151a26, #e8ebf1);
+  --muted: light-dark(#5a6275, #a3abbd);
+  --line: light-dark(#e2e5ec, #2a3142);
+  --p-d: color-mix(in oklab, var(--p), #000 28%);
+  --p-soft: color-mix(in oklab, var(--p) 9%, var(--surface));
+  --p-ink: light-dark(var(--p), color-mix(in oklab, var(--p), #fff 68%));
+  --a-ink: light-dark(
+    color-mix(in oklab, var(--a), #000 12%),
+    color-mix(in oklab, var(--a), #fff 45%)
+  );
+  --h: 'Lexend', system-ui, sans-serif;
+  --r: 10px;
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+html.hc {
+  --p: #000 !important;
+  --a: #ffe600 !important;
+  --on-p: #fff !important;
+  --on-a: #000 !important;
+  --bg: #000 !important;
+  --surface: #000 !important;
+  --ink: #fff !important;
+  --muted: #fff !important;
+  --line: #fff !important;
+  --p-ink: #ffe600 !important;
+  --a-ink: #ffe600 !important;
+  --p-soft: #000 !important;
+}
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    1.0625rem/1.55 'Source Sans 3',
+    system-ui,
+    sans-serif;
+  overflow-x: clip;
+}
+h1,
+h2,
+h3 {
+  font-family: var(--h);
+  line-height: 1.1;
+  margin: 0;
+  text-wrap: balance;
+}
+a {
+  color: inherit;
+}
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--a);
+  outline-offset: 2px;
+}
+.wrap {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 max(4vw, 16px);
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+.note {
+  font-size: 0.8125rem;
+  color: var(--muted);
+  margin: 0.5rem 0 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+.nt-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.ico {
+  width: 1.4em;
+  height: 1.4em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+
+/* pomocnicze (dawne style inline) */
+.sprite {
+  position: absolute;
+}
+.loading {
+  padding: 2rem 0;
+}
