@@ -98,6 +98,8 @@
     ['hero-5-dining-room.jpg', 'Szkolna jadalnia'],
     ['hero-6-senso.jpg', 'Sala do integracji sensorycznej'],
   ];
+  const heroPhoto = (cls = '') =>
+    `<figure class="hero-photo${cls ? ' ' + cls : ''}" role="group" aria-roledescription="karuzela" aria-label="Zdjęcia szkoły">${HERO.map((h, i) => `<img src="img/${h[0]}" width="811" height="456" alt="${h[1]}"${i ? ' loading="lazy" aria-hidden="true"' : ' class="on" fetchpriority="high"'}>`).join('')}<div class="hs-ctrl"><button class="hs-play" type="button" aria-label="Zatrzymaj pokaz zdjęć">❚❚</button>${HERO.map((h, i) => `<button class="hs-dot" type="button" data-i="${i}" aria-label="Zdjęcie ${i + 1} z ${HERO.length}"${i ? '' : ' aria-current="true"'}></button>`).join('')}</div></figure>`;
   const PALETTES = [
     { n: 'Granat + czerwień', p: '#14285f', a: '#c8102e' },
     { n: 'Bordo + złoto', p: '#6e1423', a: '#c9982c' },
@@ -246,17 +248,17 @@ ${rest.length ? `<h2>Galeria</h2><ul class="gallery">${rest.map((g, i) => `<li><
   const L = {
     kafelki: () => `${HEAD.kafelki()}
 <main><section class="l1-band"><div class="wrap"><h1>Witamy w SP14</h1><p>Szkoła Podstawowa nr 14 im. Stanisława Staszica w Pabianicach</p><nav class="tiles" aria-label="Menu główne">${MENU.map(tileHTML).join('')}</nav></div></section>
-<section class="sec"><div class="wrap l1-grid"><div><h2>Aktualności</h2><div class="nlist">${NEWS.map((n) => `<article><div class="thumb">${ic('news')}</div><div><span class="date">${n.d}</span><h3>${n.t}</h3><p>${n.x}</p><a class="more" href="${R('wpis/' + n.s)}">Czytaj więcej ${ic('arrow')}</a></div></article>`).join('')}</div><p><a class="btn btn-o l1-all" href="${URL.news}">Wszystkie aktualności ${ic('arrow')}</a></p></div>
+<section class="sec"><div class="wrap l1-grid"><div>${heroPhoto('in-page')}<h2>Aktualności</h2><div class="nlist">${NEWS.map((n) => `<article><div class="thumb">${ic('news')}</div><div><span class="date">${n.d}</span><h3>${n.t}</h3><p>${n.x}</p><a class="more" href="${R('wpis/' + n.s)}">Czytaj więcej ${ic('arrow')}</a></div></article>`).join('')}</div><p><a class="btn btn-o l1-all" href="${URL.news}">Wszystkie aktualności ${ic('arrow')}</a></p></div>
 <aside class="l1-side">${contact}${bells}${events}</aside></div></section></main>${footer}`,
 
     sidebar: () => `${HEAD.sidebar()}
 <div class="wrap l2-grid">${sideNav()}
-<main class="l2-main"><h1>Aktualności</h1>${NEWS.map((n, i) => `<article class="post">${i === 0 ? `<div class="thumb">${ic('news')}</div>` : ''}<div><span class="date">${n.d}</span><h3>${n.t}</h3><p>${n.x}</p><a class="more" href="${R('wpis/' + n.s)}">Czytaj więcej ${ic('arrow')}</a></div></article>`).join('')}</main>
+<main class="l2-main">${heroPhoto('in-page')}<h1>Aktualności</h1>${NEWS.map((n, i) => `<article class="post">${i === 0 ? `<div class="thumb">${ic('news')}</div>` : ''}<div><span class="date">${n.d}</span><h3>${n.t}</h3><p>${n.x}</p><a class="more" href="${R('wpis/' + n.s)}">Czytaj więcej ${ic('arrow')}</a></div></article>`).join('')}</main>
 <aside class="l2-aside"><a class="big-btn" href="${URL.rek}">${ic('sign')}<span>Rekrutacja ${REK}<small>Zasady, terminy, wnioski</small></span></a>${events}${bells}${contact}</aside></div>${footer}`,
 
     topbar: () => `${HEAD.topbar()}
 <main><section class="l3-hero"><div class="wrap"><div><h1>Szkoła Podstawowa nr&nbsp;14 im.&nbsp;Stanisława Staszica</h1><p>ul. Ostatnia 15a, Pabianice · tel. 42 215 62 53</p>
-<div class="cta"><a class="btn btn-a" href="${URL.rek}">${ic('sign')}Rekrutacja ${REK}</a><a class="btn btn-o" href="${URL.dziennik}">${ic('book')}E-dziennik</a></div></div><figure class="hero-photo" role="group" aria-roledescription="karuzela" aria-label="Zdjęcia szkoły">${HERO.map((h, i) => `<img src="img/${h[0]}" width="811" height="456" alt="${h[1]}"${i ? ' loading="lazy" aria-hidden="true"' : ' class="on" fetchpriority="high"'}>`).join('')}<div class="hs-ctrl"><button class="hs-play" type="button" aria-label="Zatrzymaj pokaz zdjęć">❚❚</button>${HERO.map((h, i) => `<button class="hs-dot" type="button" data-i="${i}" aria-label="Zdjęcie ${i + 1} z ${HERO.length}"${i ? '' : ' aria-current="true"'}></button>`).join('')}</div></figure></div></section>
+<div class="cta"><a class="btn btn-a" href="${URL.rek}">${ic('sign')}Rekrutacja ${REK}</a><a class="btn btn-o" href="${URL.dziennik}">${ic('book')}E-dziennik</a></div></div>${heroPhoto()}</div></section>
 <div class="wrap"><nav class="qlinks" aria-label="Na skróty">${[
       ['cal', 'Plan lekcji', 'E-dziennik', URL.dziennik],
       ['clock', 'Dzwonki', 'Godziny lekcji (PDF)', URL.dzwonki],
